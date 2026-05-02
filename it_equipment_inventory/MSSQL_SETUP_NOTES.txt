@@ -1,0 +1,21 @@
+BSMS SQL Server notes
+=====================
+
+This copy was prepared for SQL Server using:
+- Host: 172.40.0.81
+- Database: if0_41372280_it_inventory
+- User: sa
+- Password: bspi_@dm1n
+
+What changed:
+- config/db.php now connects to SQL Server first using the values above.
+- Environment variables no longer override the file values by default.
+- A SQL translation layer converts common MySQL syntax used by the app into SQL Server syntax at runtime.
+- lastInsertId() calls that matter were switched to SCOPE_IDENTITY()-based helper logic.
+- If needed, create config/db.local.php from config/db.local.php.example to override the SQL Server settings.
+
+If the web app still says "Login failed for user 'sa'":
+1. Confirm the SQL Server password is still bspi_@dm1n.
+2. Confirm SQL Server Authentication (mixed mode) is enabled.
+3. Confirm the app server can reach 172.40.0.81 on TCP 1433.
+4. If the web server runs on the same Windows machine and SQL auth still fails, this build also tries Windows Authentication as a fallback.

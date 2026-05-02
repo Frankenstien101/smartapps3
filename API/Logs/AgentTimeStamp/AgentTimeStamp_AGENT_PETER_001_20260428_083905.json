@@ -1,0 +1,111 @@
+{
+    "metadata": {
+        "file_info": {
+            "created_at": "2026-04-28 08:39:05",
+            "created_at_unix": 1777365545,
+            "created_at_microtime": 1777365545.550453,
+            "created_at_date": "2026-04-28",
+            "created_at_time": "08:39:05",
+            "timezone": "UTC",
+            "source_ip": "::1",
+            "user_agent": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/147.0.0.0 Safari\/537.36 Edg\/147.0.0.0",
+            "filename": "AgentTimeStamp_AGENT_PETER_001_20260428_083905.json"
+        },
+        "sync_info": {
+            "sync_id": "test_multiple_1777365525342",
+            "total_records": 2,
+            "valid_records": 2,
+            "invalid_records": 0,
+            "errors": [],
+            "last_sync_date": "2026-04-28 08:39:05",
+            "update_count": 0
+        },
+        "table_schema": "dbo.Dash_Agent_Time_Stamp",
+        "fields_included": [
+            "LINE_ID",
+            "COMPANY_ID",
+            "SITE_ID",
+            "AGENT_ID",
+            "VEHICLE_ID",
+            "DELIVERY_DATE",
+            "LAT_CAPTURED",
+            "LONG_CAPTURED",
+            "TIME_STAMP",
+            "BATTERY_PERCENTAGE",
+            "GPS_ACCURACY",
+            "TIME_MINUTES"
+        ]
+    },
+    "records": [
+        {
+            "LINE_ID": 2001,
+            "COMPANY_ID": "COMP002",
+            "SITE_ID": "SITE_B",
+            "AGENT_ID": "AGENT_PETER_001",
+            "VEHICLE_ID": "VEH_9999",
+            "DELIVERY_DATE": "2026-04-28",
+            "LAT_CAPTURED": 14.6234,
+            "LONG_CAPTURED": 120.9987,
+            "TIME_STAMP": "2026-04-28 08:38:45",
+            "BATTERY_PERCENTAGE": 92,
+            "GPS_ACCURACY": 3,
+            "TIME_MINUTES": 60,
+            "timestamp_details": {
+                "original": "2026-04-28 08:38:45",
+                "formatted": "2026-04-28 08:38:45",
+                "unix": 1777365525,
+                "date": "2026-04-28",
+                "time": "08:38:45",
+                "year": 2026,
+                "month": 4,
+                "day": 28,
+                "hour": 8,
+                "minute": 38,
+                "second": 45,
+                "iso_8601": "2026-04-28T08:38:45+00:00",
+                "mysql_datetime": "2026-04-28 08:38:45",
+                "timezone": "UTC",
+                "weekday": "Tuesday",
+                "week_number": 18,
+                "day_of_year": 117,
+                "is_weekend": false,
+                "quarter": 2
+            }
+        },
+        {
+            "LINE_ID": 2002,
+            "COMPANY_ID": "COMP002",
+            "SITE_ID": "SITE_B",
+            "AGENT_ID": "AGENT_PETER_001",
+            "VEHICLE_ID": "VEH_9999",
+            "DELIVERY_DATE": "2026-04-28",
+            "LAT_CAPTURED": 14.6278,
+            "LONG_CAPTURED": 121.0012,
+            "TIME_STAMP": "2026-04-28 08:38:45",
+            "BATTERY_PERCENTAGE": 89.5,
+            "GPS_ACCURACY": 2.8,
+            "TIME_MINUTES": 65,
+            "timestamp_details": {
+                "original": "2026-04-28 08:38:45",
+                "formatted": "2026-04-28 08:38:45",
+                "unix": 1777365525,
+                "date": "2026-04-28",
+                "time": "08:38:45",
+                "year": 2026,
+                "month": 4,
+                "day": 28,
+                "hour": 8,
+                "minute": 38,
+                "second": 45,
+                "iso_8601": "2026-04-28T08:38:45+00:00",
+                "mysql_datetime": "2026-04-28 08:38:45",
+                "timezone": "UTC",
+                "weekday": "Tuesday",
+                "week_number": 18,
+                "day_of_year": 117,
+                "is_weekend": false,
+                "quarter": 2
+            }
+        }
+    ]
+}

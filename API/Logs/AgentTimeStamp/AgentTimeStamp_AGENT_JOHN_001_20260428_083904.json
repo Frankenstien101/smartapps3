@@ -1,0 +1,76 @@
+{
+    "metadata": {
+        "file_info": {
+            "created_at": "2026-04-28 08:39:04",
+            "created_at_unix": 1777365544,
+            "created_at_microtime": 1777365544.95138,
+            "created_at_date": "2026-04-28",
+            "created_at_time": "08:39:04",
+            "timezone": "UTC",
+            "source_ip": "::1",
+            "user_agent": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/147.0.0.0 Safari\/537.36 Edg\/147.0.0.0",
+            "filename": "AgentTimeStamp_AGENT_JOHN_001_20260428_083904.json"
+        },
+        "sync_info": {
+            "sync_id": "test_2026-04-28T08-38-44",
+            "total_records": 1,
+            "valid_records": 1,
+            "invalid_records": 0,
+            "errors": [],
+            "last_sync_date": "2026-04-28 08:39:04",
+            "update_count": 0
+        },
+        "table_schema": "dbo.Dash_Agent_Time_Stamp",
+        "fields_included": [
+            "LINE_ID",
+            "COMPANY_ID",
+            "SITE_ID",
+            "AGENT_ID",
+            "VEHICLE_ID",
+            "DELIVERY_DATE",
+            "LAT_CAPTURED",
+            "LONG_CAPTURED",
+            "TIME_STAMP",
+            "BATTERY_PERCENTAGE",
+            "GPS_ACCURACY",
+            "TIME_MINUTES"
+        ]
+    },
+    "records": [
+        {
+            "LINE_ID": 1001,
+            "COMPANY_ID": "COMP001",
+            "SITE_ID": "SITE_A",
+            "AGENT_ID": "AGENT_JOHN_001",
+            "VEHICLE_ID": "VEH_1234",
+            "DELIVERY_DATE": "2026-04-28",
+            "LAT_CAPTURED": 14.5995,
+            "LONG_CAPTURED": 120.9842,
+            "TIME_STAMP": "2026-04-28 08:38:44",
+            "BATTERY_PERCENTAGE": 85.5,
+            "GPS_ACCURACY": 3.2,
+            "TIME_MINUTES": 45.5,
+            "timestamp_details": {
+                "original": "2026-04-28 08:38:44",
+                "formatted": "2026-04-28 08:38:44",
+                "unix": 1777365524,
+                "date": "2026-04-28",
+                "time": "08:38:44",
+                "year": 2026,
+                "month": 4,
+                "day": 28,
+                "hour": 8,
+                "minute": 38,
+                "second": 44,
+                "iso_8601": "2026-04-28T08:38:44+00:00",
+                "mysql_datetime": "2026-04-28 08:38:44",
+                "timezone": "UTC",
+                "weekday": "Tuesday",
+                "week_number": 18,
+                "day_of_year": 117,
+                "is_weekend": false,
+                "quarter": 2
+            }
+        }
+    ]
+}

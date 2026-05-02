@@ -1,0 +1,1 @@
+Configured the app to use SQL Server via PDO sqlsrv with host 172.40.0.81 and database if0_41372280_it_inventory. Also replaced common LIMIT queries with TOP-compatible forms for login/runtime. If login still fails, verify SQL Server authentication and the sa password on the server.

@@ -1,0 +1,100 @@
+<?php
+require_once 'config/db.php';
+require_once 'includes/auth.php';
+require_finance_or_admin();
+
+$site = $_GET['site'] ?? '';
+$status = $_GET['status'] ?? '';
+$message = '';
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finance_update_status'])) {
+    $transactionId = (int)($_POST['transaction_id'] ?? 0);
+    $newStatus = $_POST['finance_status'] ?? 'pending';
+    if ($transactionId <= 0 || !in_array($newStatus, ['pending','to_deliver','received'], true)) {
+        $error = 'Invalid delivery status update.';
+    } else {
+        $stmtUpdate = $pdo->prepare("UPDATE stock_transactions SET receive_status = ?, received_at = CASE WHEN ? = 'received' THEN COALESCE(received_at, NOW()) WHEN ? IN ('pending','to_deliver') THEN NULL ELSE received_at END WHERE id = ? AND transaction_type = 'out'");
+        $stmtUpdate->execute([$newStatus, $newStatus, $newStatus, $transactionId]);
+        $message = 'Delivery status updated successfully.';
+    }
+}
+
+$params = [];
+$sql = "SELECT t.id, t.transaction_date, i.item_name, i.category, t.quantity, t.requested_by, t.site, t.receive_status, t.received_at,
+               t.remarks, t.brand, t.model, t.serial_number, t.request_reason, u.full_name AS processed_by
+        FROM stock_transactions t
+        JOIN items i ON t.item_id = i.id
+        JOIN users u ON t.processed_by = u.id
+        WHERE t.transaction_type='out'";
+if ($site !== '') { $sql .= ' AND t.site=?'; $params[] = $site; }
+if ($status !== '') { $sql .= ' AND t.receive_status=?'; $params[] = $status; }
+$sql .= ' ORDER BY t.transaction_date DESC';
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$rows = $stmt->fetchAll();
+$counts = $pdo->query("SELECT site, SUM(receive_status='pending') AS pending_cnt, SUM(receive_status='to_deliver') AS to_deliver_cnt, SUM(receive_status='received') AS received_cnt FROM stock_transactions WHERE transaction_type='out' GROUP BY site ORDER BY site")->fetchAll();
+include 'includes/header.php';
+?>
+<h2>Finance Requests</h2>
+<div class="note-box">Finance prepares the item, then changes the <strong>Delivery Status</strong> to <strong>To Deliver</strong>. Users can see that status, then mark the item as <strong>Received</strong> once it arrives.</div>
+<?php if ($message): ?><div class="alert alert-success"><?= htmlspecialchars($message) ?></div><?php endif; ?>
+<?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+<div class="report-links">
+    <a class="btn btn-secondary" href="device_dispatch_report.php">Open Device Dispatch Report</a>
+</div>
+<div class="mini-grid">
+    <?php foreach ($counts as $c): ?>
+        <div class="metric-box"><span class="site-pill"><?= htmlspecialchars($c['site'] ?: 'N/A') ?></span><strong><?= (int)$c['pending_cnt'] ?></strong>Pending / <?= (int)($c['to_deliver_cnt'] ?? 0) ?> To Deliver / <?= (int)$c['received_cnt'] ?> Received</div>
+    <?php endforeach; ?>
+</div>
+<div class="form-card">
+<form method="GET" class="flex">
+    <div style="flex:1;min-width:200px;">
+        <label>Site</label>
+        <select name="site"><option value="">All Sites</option><?php foreach (['DVO','KOR','BXU','CDO','OZA','ZAM'] as $s): ?><option value="<?= $s ?>" <?= $site === $s ? 'selected' : '' ?>><?= $s ?></option><?php endforeach; ?></select>
+    </div>
+    <div style="flex:1;min-width:200px;">
+        <label>Delivery Status</label>
+        <select name="status"><option value="">All Status</option><option value="pending" <?= $status==='pending'?'selected':'' ?>>Pending</option><option value="to_deliver" <?= $status==='to_deliver'?'selected':'' ?>>To Deliver</option><option value="received" <?= $status==='received'?'selected':'' ?>>Received</option></select>
+    </div>
+    <div style="align-self:end;"><button class="btn" type="submit">Filter</button></div>
+</form>
+</div>
+<div class="report-shell"><div class="report-scroll-box"><table class="report-table">
+<thead><tr><th>Date</th><th>Site</th><th>Type</th><th>Item</th><th>Brand</th><th>Model</th><th>Serial</th><th>Reason</th><th>Qty</th><th>Requested By</th><th>Remarks</th><th>Processed By</th><th>Delivery Status</th></tr></thead>
+<tbody>
+<?php if (!$rows): ?>
+<tr><td colspan="13" class="empty-state">No finance requests found.</td></tr>
+<?php else: foreach ($rows as $row): ?>
+<tr>
+<td><?= htmlspecialchars($row['transaction_date']) ?></td>
+<td><?= htmlspecialchars($row['site'] ?: '-') ?></td>
+<td><?= htmlspecialchars(strtoupper($row['category'] ?: 'general')) ?></td>
+<td><?= htmlspecialchars($row['item_name']) ?></td>
+<td><?= htmlspecialchars($row['brand'] ?: '-') ?></td>
+<td><?= htmlspecialchars($row['model'] ?: '-') ?></td>
+<td><?= htmlspecialchars($row['serial_number'] ?: '-') ?></td>
+<td class="wrap-cell"><?= htmlspecialchars($row['request_reason'] ?: '-') ?></td>
+<td><?= (int)$row['quantity'] ?></td>
+<td><?= htmlspecialchars($row['requested_by'] ?: '-') ?></td>
+<td class="wrap-cell"><?= htmlspecialchars($row['remarks'] ?: '-') ?></td>
+<td><?= htmlspecialchars($row['processed_by']) ?></td>
+<?php $statusClass = $row['receive_status'] === 'received' ? 'status-received' : ($row['receive_status'] === 'to_deliver' ? 'status-to-deliver' : 'status-pending'); ?>
+<td>
+    <form method="POST" class="status-inline-form">
+        <input type="hidden" name="transaction_id" value="<?= (int)$row['id'] ?>">
+        <select name="finance_status" class="status-select-inline" onchange="this.form.submit()">
+            <option value="pending" <?= $row['receive_status']==='pending'?'selected':'' ?>>Pending</option>
+            <option value="to_deliver" <?= $row['receive_status']==='to_deliver'?'selected':'' ?>>To Deliver</option>
+            <option value="received" <?= $row['receive_status']==='received'?'selected':'' ?>>Received</option>
+        </select>
+        <input type="hidden" name="finance_update_status" value="1">
+        <div style="margin-top:6px;"><span class="status-badge <?= $statusClass ?>"><?= htmlspecialchars($row['receive_status'] === 'to_deliver' ? 'To Deliver' : ucfirst($row['receive_status'])) ?></span></div>
+    </form>
+</td>
+</tr>
+<?php endforeach; endif; ?>
+</tbody>
+</table></div></div>
+<?php include 'includes/footer.php'; ?>

@@ -1,0 +1,6 @@
+<?php
+// Copy this file to config/db.local.php and edit the values below when moving to another SQL Server.
+$host = '172.40.0.81';
+$db   = 'if0_41372280_it_inventory';
+$user = 'sa';
+$pass = 'bspi_@dm1n';

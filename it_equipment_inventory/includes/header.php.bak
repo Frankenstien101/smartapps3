@@ -1,0 +1,38 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$user = $_SESSION['user'] ?? null;
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Equipment Inventory</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h2>IT Inventory</h2>
+        <?php if ($user): ?>
+        <nav>
+            <a href="dashboard.php">Dashboard</a>
+            <a href="items.php">Items</a>
+            <a href="stock_out.php">Stock Out</a>
+            <a href="reports.php">Reports</a>
+            <?php if ($user['role'] === 'admin'): ?>
+                <a href="users.php">Users</a>
+            <?php endif; ?>
+            <a href="logout.php">Logout</a>
+        </nav>
+        <?php endif; ?>
+    </aside>
+    <main class="content">
+        <?php if ($user): ?>
+        <div class="topbar">
+            <span>Welcome, <strong><?= htmlspecialchars($user['full_name']) ?></strong></span>
+            <span class="badge role-<?= htmlspecialchars($user['role']) ?>"><?= htmlspecialchars(strtoupper($user['role'])) ?></span>
+        </div>
+        <?php endif; ?>

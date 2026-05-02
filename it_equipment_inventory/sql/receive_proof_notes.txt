@@ -1,0 +1,2 @@
+If pictures still do not appear online, make sure uploads/receive_proofs/ exists and is writable.
+Saved paths are relative web paths like uploads/receive_proofs/filename.jpg
